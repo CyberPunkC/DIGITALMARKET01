@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kreativ — Vente de Produits Digitaux</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a08;
+    --surface: #111110;
+    --surface2: #1a1a18;
+    --border: #2a2a26;
+    --accent: #d4f551;
+    --accent2: #ff6b35;
+    --text: #f0ede8;
+    --muted: #888880;
+    --card-bg: #141412;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.5;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 48px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.3s;
+    backdrop-filter: blur(0px);
+  }
+  nav.scrolled {
+    background: rgba(10,10,8,0.9);
+    border-color: var(--border);
+    backdrop-filter: blur(20px);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; display: inline-block; }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+
+  .btn {
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--muted); }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a08;
+    font-weight: 600;
+  }
+  .btn-primary:hover {
+    background: #c8e84a;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(212,245,81,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+  }
+  .glow-1 {
+    background: rgba(212,245,81,0.07);
+    top: -100px; right: -100px;
+    animation: float1 8s ease-in-out infinite;
+  }
+  .glow-2 {
+    background: rgba(255,107,53,0.05);
+    bottom: 0; left: -200px;
+    animation: float2 10s ease-in-out infinite;
+  }
+
+  @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-30px,20px)} }
+  @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-30px)} }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,245,81,0.08);
+    border: 1px solid rgba(212,245,81,0.2);
+    color: var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 7vw, 6.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    max-width: 900px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.7;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    margin-top: 44px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 80px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.03em;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .marquee-track {
+    display: flex;
+    gap: 0;
+    animation: marquee 20s linear infinite;
+    width: max-content;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 32px;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .marquee-sep { color: var(--accent); font-size: 1.2rem; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+  .section-header { margin-bottom: 56px; }
+  .section-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    max-width: 560px;
+    line-height: 1.1;
+  }
+
+  /* ── CATEGORIES ── */
+  .categories { background: var(--surface); }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+  .cat-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .cat-card:hover {
+    border-color: var(--accent);
+    background: rgba(212,245,81,0.04);
+    transform: translateY(-4px);
+  }
+  .cat-icon {
+    width: 48px; height: 48px;
+    background: var(--surface2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+  .cat-name { font-size: 0.9rem; font-weight: 500; }
+  .cat-count { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── PRODUCTS ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    group: true;
+  }
+  .product-card:hover {
+    border-color: rgba(212,245,81,0.3);
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+  }
+
+  .product-thumb {
+    width: 100%;
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-thumb-bg {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+    transition: transform 0.4s;
+  }
+  .product-card:hover .product-thumb-bg { transform: scale(1.05); }
+
+  .product-badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--accent);
+    color: #0a0a08;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .product-badge.new { background: var(--accent2); color: #fff; }
+  .product-badge.promo { background: #a259ff; color: #fff; }
+
+  .product-wishlist {
+    position: absolute;
+    top: 12px; right: 12px;
+    width: 36px; height: 36px;
+    background: rgba(10,10,8,0.7);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+  .product-wishlist:hover { background: rgba(212,245,81,0.15); border-color: var(--accent); }
+
+  .product-body { padding: 20px; }
+  .product-category {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .product-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .product-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .product-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .product-price span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: line-through;
+    margin-left: 6px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .product-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .stars { color: #fbbf24; font-size: 0.75rem; }
+
+  .btn-add {
+    background: var(--accent);
+    color: #0a0a08;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-add:hover { background: #c8e84a; transform: scale(1.03); }
+
+  /* ── FEATURED BANNER ── */
+  .featured-banner {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 48px;
+  }
+  .banner-inner {
+    background: linear-gradient(135deg, rgba(212,245,81,0.1) 0%, rgba(255,107,53,0.05) 50%, rgba(162,89,255,0.1) 100%);
+    border: 1px solid rgba(212,245,81,0.2);
+    border-radius: 28px;
+    padding: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .banner-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(212,245,81,0.06) 0%, transparent 70%);
+  }
+  .banner-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .banner-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .banner-desc { color: var(--muted); line-height: 1.7; font-size: 0.95rem; margin-bottom: 32px; }
+  .banner-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .preview-card {
+    background: rgba(10,10,8,0.6);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s;
+  }
+  .preview-card:hover { transform: scale(1.02); }
+  .preview-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .preview-name { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+  .preview-price { font-size: 0.8rem; color: var(--accent); font-weight: 500; }
+
+  /* ── HOW IT WORKS ── */
+  .how {
+    padding: 100px 48px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 56px;
+    background: var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .step {
+    background: var(--card-bg);
+    padding: 40px 32px;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: rgba(212,245,81,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .step-icon { font-size: 2rem; margin-bottom: 16px; }
+  .step-title { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+  .step-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--surface); }
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .testi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 28px;
+    transition: all 0.2s;
+  }
+  .testi-card:hover { border-color: rgba(212,245,81,0.2); transform: translateY(-3px); }
+  .testi-stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 16px; }
+  .testi-text { font-size: 0.9rem; color: var(--text); line-height: 1.7; font-style: italic; margin-bottom: 20px; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+    flex-shrink: 0;
+  }
+  .testi-name { font-size: 0.85rem; font-weight: 600; }
+  .testi-role { font-size: 0.75rem; color: var(--muted); }
+
+  /* ── PRICING ── */
+  .pricing { padding: 100px 48px; }
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 56px;
+  }
+  .plan-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 36px;
+    transition: all 0.25s;
+    position: relative;
+  }
+  .plan-card.featured {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .plan-card:not(.featured):hover { border-color: rgba(212,245,81,0.3); transform: translateY(-4px); }
+  .plan-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 16px;
+  }
+  .plan-card.featured .plan-label { color: rgba(10,10,8,0.6); }
+  .plan-card:not(.featured) .plan-label { color: var(--muted); }
+  .plan-price {
+    font-family: 'Syne', sans-serif;
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .plan-card.featured .plan-price { color: #0a0a08; }
+  .plan-period {
+    font-size: 0.85rem;
+    margin-bottom: 28px;
+  }
+  .plan-card.featured .plan-period { color: rgba(10,10,8,0.6); }
+  .plan-card:not(.featured) .plan-period { color: var(--muted); }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .plan-features li {
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .plan-card.featured .plan-features li { color: rgba(10,10,8,0.8); }
+  .plan-card:not(.featured) .plan-features li { color: var(--muted); }
+  .check { font-size: 1rem; }
+  .plan-card.featured .btn-plan { background: #0a0a08; color: var(--accent); }
+  .plan-card:not(.featured) .btn-plan { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-plan {
+    width: 100%;
+    padding: 14px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    padding: 80px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .newsletter-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .newsletter h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 14px;
+  }
+  .newsletter p { color: var(--muted); font-size: 0.95rem; margin-bottom: 32px; line-height: 1.6; }
+  .newsletter-form { display: flex; gap: 10px; }
+  .newsletter-form input {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 14px 22px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .newsletter-form input::placeholder { color: var(--muted); }
+  .newsletter-form input:focus { border-color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 60px 48px 32px;
+    border-top: 1px solid var(--border);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer-brand p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; margin-top: 14px; max-width: 280px; }
+  .footer-col h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 16px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--text); }
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .social-links { display: flex; gap: 14px; }
+  .social-link {
+    width: 36px; height: 36px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .social-link:hover { border-color: var(--accent); background: rgba(212,245,81,0.08); }
+
+  /* ── CART INDICATOR ── */
+  .cart-count {
+    background: var(--accent);
+    color: #0a0a08;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: -6px; right: -6px;
+  }
+  .cart-btn { position: relative; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px; right: 24px;
+    background: var(--surface2);
+    border: 1px solid rgba(212,245,81,0.3);
+    border-radius: 14px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.88rem;
+    z-index: 9998;
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    max-width: 320px;
+    backdrop-filter: blur(20px);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 1.1rem; }
+  .toast-text strong { display: block; font-weight: 600; color: var(--text); }
+  .toast-text span { font-size: 0.8rem; color: var(--muted); }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: rgba(212,245,81,0.1);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .hero-stats { gap: 28px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .testi-grid { grid-template-columns: 1fr; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .banner-inner { grid-template-columns: 1fr; padding: 36px 24px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .newsletter-form { flex-direction: column; }
+    .featured-banner { padding: 60px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="logo">
+    <span class="logo-dot"></span>
+    Kreativ
+  </a>
+  <ul class="nav-links">
+    <li><a href="#produits">Produits</a></li>
+    <li><a href="#comment">Comment ça marche</a></li>
+    <li><a href="#tarifs">Tarifs</a></li>
+    <li><a href="#createurs">Créateurs</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#" class="btn btn-ghost">Connexion</a>
+    <a href="#" class="btn btn-primary cart-btn">
+      🛒 Panier
+      <span class="cart-count" id="cartCount">0</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow glow-1"></div>
+  <div class="hero-glow glow-2"></div>
+
+  <div class="hero-badge">
+    <span class="badge-dot"></span>
+    Plateforme N°1 — Produits Digitaux
+  </div>
+
+  <h1>Vendez vos créations<br><em>digitales</em> au monde entier</h1>
+
+  <p class="hero-sub">Ebooks, templates, formations, presets — créez votre boutique en 5 minutes et commencez à générer des revenus automatiquement, 24h/24.</p>
+
+  <div class="hero-actions">
+    <a href="#produits" class="btn btn-primary" style="font-size:1rem;padding:14px 28px;">
+      Explorer la boutique →
+    </a>
+    <a href="#tarifs" class="btn btn-outline" style="font-size:1rem;padding:14px 28px;">
+      Devenir créateur
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">+12k</span>
+      <span class="stat-label">Créateurs actifs</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">89k</span>
+      <span class="stat-label">Produits vendus</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">40+</span>
+      <span class="stat-label">Pays desservis</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">4.9 ★</span>
+      <span class="stat-label">Note moyenne</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item"><span class="marquee-sep">✦</span> Ebooks & Guides <span class="marquee-sep">✦</span> Templates Canva <span class="marquee-sep">✦</span> Formations Vidéo <span class="marquee-sep">✦</span> Presets Lightroom <span class="marquee-sep">✦</span> Logiciels & Apps <span class="marquee-sep">✦</span> Beats & Musique <span class="marquee-sep">✦</span> Designs & UI Kits <span class="marquee-sep">✦</span> Cours en ligne <span class="marquee-sep">✦</span> Notion Templates <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item"><span class="marquee-sep">✦</span> Ebooks & Guides <span class="marquee-sep">✦</span> Templates Canva <span class="marquee-sep">✦</span> Formations Vidéo <span class="marquee-sep">✦</span> Presets Lightroom <span class="marquee-sep">✦</span> Logiciels & Apps <span class="marquee-sep">✦</span> Beats & Musique <span class="marquee-sep">✦</span> Designs & UI Kits <span class="marquee-sep">✦</span> Cours en ligne <span class="marquee-sep">✦</span> Notion Templates <span class="marquee-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="section-header fade-up">
+    <div class="section-tag">Explorer par</div>
+    <h2 class="section-title">Catégories populaires</h2>
+  </div>
+  <div class="cat-grid">
+    <a href="#" class="cat-card fade-up">
+      <div class="cat-icon">📚</div>
+      <div class="cat-name">Ebooks</div>
+      <div class="cat-count">1 240 produits</div>
+    </a>
+    <a href="#" class="cat-card fade-up">
+      <div class="cat-icon">🎨</div>
+      <div class="cat-name">Templates</div>
+      <div class="cat-count">3 500 produits</div>
+    </a>
+    <a href="#" class="cat-card fade-up">
+      <div class="cat-icon">🎓</div>
+      <div class="cat-name">Formations</div>
+      <div class="cat-count">890 produits</div>
+    </a>
+    <a href="#" class="cat-card fade-up">
+      <div class="cat-icon">🎵</div>
+      <div class="cat-name">Musique & Beats</div>
+      <div class="cat-count">620 produits</div>
+    </a>
+    <a href="#" class="cat-card fade-up">
+      <div class="cat-icon">📸</div>
+      <div class="cat-name">Presets Photo</div>
+      <div class="cat-count">1 100 produits</div>
+    </a>
+    <a href="#" class="cat-card fade-up">
+      <div class="cat-icon">💻</div>
+      <div class="cat-name">Code & Apps</div>
+      <div class="cat-count">450 produits</div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="produits" style="padding:100px 48px;">
+  <div class="section-header fade-up" style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;">
+    <div>
+      <div class="section-tag">Sélection du moment</div>
+      <h2 class="section-title">Produits tendance</h2>
+    </div>
+    <a href="#" class="btn btn-ghost" style="flex-shrink:0;">Voir tout →</a>
+  </div>
+
+  <div class="filter-bar fade-up">
+    <button class="filter-btn active" onclick="filterProducts(this,'all')">Tout</button>
+    <button class="filter-btn" onclick="filterProducts(this,'ebook')">Ebooks</button>
+    <button class="filter-btn" onclick="filterProducts(this,'template')">Templates</button>
+    <button class="filter-btn" onclick="filterProducts(this,'formation')">Formations</button>
+    <button class="filter-btn" onclick="filterProducts(this,'design')">Design</button>
+  </div>
+
+  <div class="products-grid" id="productsGrid">
+
+    <div class="product-card fade-up" data-cat="formation">
+      <div class="product-thumb">
+        <div class="product-thumb-bg" style="background:linear-gradient(135deg,#1a2a1a,#2a3a2a);">🚀</div>
+        <div class="product-badge">Bestseller</div>
+        <div class="product-wishlist" onclick="toggleWish(this)">🤍</div>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Formation</div>
+        <div class="product-name">Maîtriser le Marketing Digital en 2025</div>
+        <div class="product-desc">Formation complète: Facebook Ads, TikTok, e-mail marketing. 8h de contenu vidéo HD.</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">29 000 XOF <span>58 000 XOF</span></div>
+            <div class="product-rating"><span class="stars">★★★★★</span> 4.9 (312)</div>
+          </div>
+          <button class="btn-add" onclick="addToCart(this,'Maîtriser le Marketing Digital')">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-cat="template">
+      <div class="product-thumb">
+        <div class="product-thumb-bg" style="background:linear-gradient(135deg,#1a1a2e,#2a2a4a);">🎨</div>
+        <div class="product-badge new">Nouveau</div>
+        <div class="product-wishlist" onclick="toggleWish(this)">🤍</div>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Template Canva</div>
+        <div class="product-name">Pack 200 Stories Instagram Pro</div>
+        <div class="product-desc">200 templates premium entièrement personnalisables. Catégories: mode, food, business, voyage.</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">7 500 XOF</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span> 4.7 (89)</div>
+          </div>
+          <button class="btn-add" onclick="addToCart(this,'Pack 200 Stories Instagram')">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-cat="ebook">
+      <div class="product-thumb">
+        <div class="product-thumb-bg" style="background:linear-gradient(135deg,#2a1a1a,#3a2a1a);">📖</div>
+        <div class="product-badge" style="background:#a259ff;color:#fff;">Promo</div>
+        <div class="product-wishlist" onclick="toggleWish(this)">🤍</div>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Ebook</div>
+        <div class="product-name">Comment Lancer un Business en Ligne sans Budget</div>
+        <div class="product-desc">Guide pratique de 120 pages avec études de cas réels. Stratégies testées et éprouvées.</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">4 900 XOF <span>9 800 XOF</span></div>
+            <div class="product-rating"><span class="stars">★★★★★</span> 4.8 (451)</div>
+          </div>
+          <button class="btn-add" onclick="addToCart(this,'Business en Ligne sans Budget')">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-cat="design">
+      <div class="product-thumb">
+        <div class="product-thumb-bg" style="background:linear-gradient(135deg,#1a2a2a,#0a1a2a);">🎬</div>
+        <div class="product-badge">Top vente</div>
+        <div class="product-wishlist" onclick="toggleWish(this)">🤍</div>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Presets Vidéo</div>
+        <div class="product-name">Pack Cinematic LUTs — 50 Couleurs</div>
+        <div class="product-desc">50 LUTs cinematiques compatibles Premiere Pro, DaVinci Resolve et CapCut. Rendu professionnel.</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">12 000 XOF</div>
+            <div class="product-rating"><span class="stars">★★★★★</span> 5.0 (67)</div>
+          </div>
+          <button class="btn-add" onclick="addToCart(this,'Pack Cinematic LUTs')">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-cat="formation">
+      <div class="product-thumb">
+        <div class="product-thumb-bg" style="background:linear-gradient(135deg,#2a1a2a,#1a1a3a);">💡</div>
+        <div class="product-badge new">Nouveau</div>
+        <div class="product-wishlist" onclick="toggleWish(this)">🤍</div>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Formation</div>
+        <div class="product-name">Freelance Design: De 0 à 300k/mois</div>
+        <div class="product-desc">Trouvez vos premiers clients, fixez vos tarifs, automatisez votre prospection. 100% actionnable.</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">19 900 XOF <span>39 900 XOF</span></div>
+            <div class="product-rating"><span class="stars">★★★★★</span> 4.9 (178)</div>
+          </div>
+          <button class="btn-add" onclick="addToCart(this,'Freelance Design 0 à 300k')">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" data-cat="template">
+      <div class="product-thumb">
+        <div class="product-thumb-bg" style="background:linear-gradient(135deg,#1a2a1e,#2a3a28);">📊</div>
+        <div class="product-badge">Populaire</div>
+        <div class="product-wishlist" onclick="toggleWish(this)">🤍</div>
+      </div>
+      <div class="product-body">
+        <div class="product-category">Template Notion</div>
+        <div class="product-name">OS Créateur Notion — Gestion Complète</div>
+        <div class="product-desc">Template Notion tout-en-un: planning, finances, projets clients, habitudes. 40+ vues configurées.</div>
+        <div class="product-footer">
+          <div>
+            <div class="product-price">6 000 XOF</div>
+            <div class="product-rating"><span class="stars">★★★★☆</span> 4.6 (234)</div>
+          </div>
+          <button class="btn-add" onclick="addToCart(this,'OS Créateur Notion')">+ Ajouter</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURED BANNER -->
+<div class="featured-banner">
+  <div class="banner-inner">
+    <div>
+      <div class="banner-label">✦ Collection Exclusive</div>
+      <h2 class="banner-title">Pack Créateur<br>Complet 2025</h2>
+      <p class="banner-desc">Obtenez accès à notre sélection des 20 meilleurs produits de l'année. Économisez 70% sur le bundle complet et lancez votre activité digitale dès aujourd'hui.</p>
+      <div style="display:flex;gap:12px;align-items:center;">
+        <a href="#" class="btn btn-primary" style="font-size:0.95rem;padding:14px 28px;">Obtenir le bundle — 45 000 XOF</a>
+        <span style="font-size:0.85rem;color:var(--muted);text-decoration:line-through;">150 000 XOF</span>
+      </div>
+    </div>
+    <div class="banner-preview">
+      <div class="preview-card">
+        <div class="preview-icon">📚</div>
+        <div class="preview-name">5 Ebooks Premium</div>
+        <div class="preview-price">Inclus</div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-icon">🎓</div>
+        <div class="preview-name">3 Formations</div>
+        <div class="preview-price">Inclus</div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-icon">🎨</div>
+        <div class="preview-name">500 Templates</div>
+        <div class="preview-price">Inclus</div>
+      </div>
+      <div class="preview-card">
+        <div class="preview-icon">🛠️</div>
+        <div class="preview-name">Outils & Bonus</div>
+        <div class="preview-price">Inclus</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="comment">
+  <div class="section-header fade-up" style="text-align:center;max-width:500px;margin:0 auto 56px;">
+    <div class="section-tag">Simple & Rapide</div>
+    <h2 class="section-title" style="margin:0 auto;">Comment ça fonctionne</h2>
+  </div>
+  <div class="steps fade-up">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Explorez</div>
+      <div class="step-desc">Parcourez notre catalogue de milliers de produits digitaux dans toutes les catégories.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🛒</div>
+      <div class="step-title">Achetez</div>
+      <div class="step-desc">Payez en toute sécurité via Mobile Money, carte bancaire ou virement international.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">⚡</div>
+      <div class="step-title">Recevez</div>
+      <div class="step-desc">Téléchargement instantané après paiement. Accès immédiat à vos achats depuis votre espace.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚀</div>
+      <div class="step-title">Progressez</div>
+      <div class="step-desc">Appliquez ce que vous avez appris et rejoignez notre communauté de créateurs performants.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="createurs">
+  <div class="section-header fade-up" style="display:flex;align-items:flex-end;justify-content:space-between;gap:20px;">
+    <div>
+      <div class="section-tag">Ils nous font confiance</div>
+      <h2 class="section-title">Ce qu'ils disent de nous</h2>
+    </div>
+  </div>
+  <div class="testi-grid fade-up">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Mon chiffre d'affaires a quadruplé en 3 mois. La plateforme s'occupe de tout — paiements, livraison, relances. Je me concentre uniquement sur la création."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#d4f551,#a8c420);color:#0a0a08;">A</div>
+        <div>
+          <div class="testi-name">Aminata Koné</div>
+          <div class="testi-role">Créatrice de contenus — Abidjan</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Je vends mes formations dans 40 pays sans effort. Kreativ gère les devises, les paiements et les accès clients automatiquement. Un gain de temps énorme."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#ff6b35,#cc4410);color:#fff;">K</div>
+        <div>
+          <div class="testi-name">Kofi Mensah</div>
+          <div class="testi-role">Formateur en ligne — Accra</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Avant je passais des heures à configurer mes outils. Maintenant je lance un nouveau produit en 30 minutes. La simplicité de Kreativ a transformé mon business."</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#a259ff,#7c2edd);color:#fff;">S</div>
+        <div>
+          <div class="testi-name">Safi Traoré</div>
+          <div class="testi-role">Designer UX — Dakar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="tarifs">
+  <div class="section-header fade-up" style="text-align:center;max-width:500px;margin:0 auto;">
+    <div class="section-tag">Tarifs transparents</div>
+    <h2 class="section-title" style="margin:0 auto;">Démarrez gratuitement</h2>
+  </div>
+  <div class="plans-grid fade-up">
+    <div class="plan-card">
+      <div class="plan-label">Starter</div>
+      <div class="plan-price">Gratuit</div>
+      <div class="plan-period">Pour toujours</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> 3 produits maximum</li>
+        <li><span class="check">✓</span> Paiements Mobile Money</li>
+        <li><span class="check">✓</span> Page boutique basique</li>
+        <li><span class="check">✓</span> Commission 8%</li>
+        <li><span class="check" style="opacity:0.3">✗</span> <span style="opacity:0.3">Domaine personnalisé</span></li>
+      </ul>
+      <button class="btn-plan">Commencer gratuitement</button>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-label">Pro</div>
+      <div class="plan-price">9 900 <span style="font-size:1rem;font-weight:400;">XOF</span></div>
+      <div class="plan-period">par mois, sans engagement</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Produits illimités</li>
+        <li><span class="check">✓</span> Tous modes de paiement</li>
+        <li><span class="check">✓</span> Domaine personnalisé</li>
+        <li><span class="check">✓</span> Commission 2% seulement</li>
+        <li><span class="check">✓</span> Analytics avancées</li>
+      </ul>
+      <button class="btn-plan">Passer au Pro</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-label">Business</div>
+      <div class="plan-price">24 900 <span style="font-size:1rem;font-weight:400;">XOF</span></div>
+      <div class="plan-period">par mois</div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Tout du plan Pro</li>
+        <li><span class="check">✓</span> Équipe multi-utilisateurs</li>
+        <li><span class="check">✓</span> API & Webhooks</li>
+        <li><span class="check">✓</span> 0% de commission</li>
+        <li><span class="check">✓</span> Support prioritaire 24/7</li>
+      </ul>
+      <button class="btn-plan">Contacter l'équipe</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="newsletter-inner fade-up">
+    <h2>Restez dans la boucle 🔔</h2>
+    <p>Recevez chaque semaine nos nouvelles offres, les produits tendance et les conseils exclusifs pour booster vos ventes.</p>
+    <div class="newsletter-form">
+      <input type="email" placeholder="votre@email.com">
+      <button class="btn btn-primary">S'abonner →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" style="font-size:1.3rem;">
+        <span class="logo-dot"></span>Kreativ
+      </a>
+      <p>La plateforme tout-en-un pour vendre vos produits digitaux partout dans le monde. Créez, vendez, encaissez.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#" class="social-link">𝕏</a>
+        <a href="#" class="social-link">in</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">▶</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Boutique</h4>
+      <ul>
+        <li><a href="#">Tous les produits</a></li>
+        <li><a href="#">Formations</a></li>
+        <li><a href="#">Ebooks</a></li>
+        <li><a href="#">Templates</a></li>
+        <li><a href="#">Bundles</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Créateurs</h4>
+      <ul>
+        <li><a href="#">Devenir créateur</a></li>
+        <li><a href="#">Tarifs</a></li>
+        <li><a href="#">Affiliés</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Documentation</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Entreprise</h4>
+      <ul>
+        <li><a href="#">À propos</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Presse</a></li>
+        <li><a href="#">Conditions</a></li>
+        <li><a href="#">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Kreativ. Tous droits réservés.</span>
+    <span style="display:flex;align-items:center;gap:8px;">
+      <span style="color:var(--accent);">🔒</span> Paiements sécurisés — Mobile Money · Visa · Mastercard
+    </span>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✅</span>
+  <div class="toast-text">
+    <strong id="toastTitle">Produit ajouté !</strong>
+    <span>Voir votre panier pour finaliser</span>
+  </div>
+</div>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Fade up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Cart
+  let cartCount = 0;
+  const cartEl = document.getElementById('cartCount');
+
+  function addToCart(btn, name) {
+    cartCount++;
+    cartEl.textContent = cartCount;
+    cartEl.style.transform = 'scale(1.5)';
+    setTimeout(() => cartEl.style.transform = '', 300);
+
+    document.getElementById('toastTitle').textContent = '🛍️ ' + name.substring(0,28) + '…';
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+
+    btn.textContent = '✓ Ajouté';
+    btn.style.background = '#22c55e';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = '+ Ajouter';
+      btn.style.background = '';
+      btn.style.color = '';
+    }, 2000);
+  }
+
+  function toggleWish(btn) {
+    btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+  }
+
+  // Filter
+  function filterProducts(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.product-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.opacity = show ? '1' : '0.25';
+      card.style.transform = show ? '' : 'scale(0.97)';
+      card.style.pointerEvents = show ? '' : 'none';
+      card.style.transition = 'all 0.3s';
+    });
+  }
+</script>
+</body>
+</html>
